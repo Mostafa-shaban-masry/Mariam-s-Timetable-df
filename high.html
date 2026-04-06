@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>📚 دكتوره مريم - طريق الطب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFF3E0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #4A4A4A;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* الرسائل التحفيزية */
+        .motivation {
+            background: linear-gradient(135deg, #F8BBD0, #E1BEE7);
+            padding: 20px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(248, 187, 208, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .motivation-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* البطاقات */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border: 2px solid #E8F5E9;
+        }
+
+        .card h2 {
+            color: #E91E63;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* أزرار */
+        .btn {
+            background: linear-gradient(135deg, #F8BBD0, #E1BEE7);
+            color: #E91E63;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #E8F5E9, #BBDEFB);
+            color: #2E7D32;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #FFE0B2, #FFCC80);
+            color: #E65100;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #FFCDD2, #EF9A9A);
+            color: #B71C1C;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* نموذج إضافة المهمة */
+        .task-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .task-input {
+            padding: 12px;
+            border: 2px solid #E1BEE7;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: #F8BBD0;
+        }
+
+        /* قائمة المهام */
+        .task {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #FFF8F0;
+            border-radius: 15px;
+            border-right: 5px solid #E1BEE7;
+            transition: 0.3s;
+        }
+
+        .task.completed {
+            background: #E8F5E9;
+            border-right-color: #66BB6A;
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        .task-info {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .priority-high { border-right-color: #F44336; }
+        .priority-medium { border-right-color: #FF9800; }
+        .priority-low { border-right-color: #4CAF50; }
+
+        .delete-btn {
+            background: #FFCDD2;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #F44336;
+            color: white;
+        }
+
+        /* الجدول الزمني */
+        .timeline {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            display: none;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            background: #E8F5E9;
+            border-right: 4px solid #4CAF50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .timeline-item .time {
+            font-weight: bold;
+            min-width: 120px;
+        }
+
+        .timeline-item .activity {
+            flex: 1;
+        }
+
+        .timeline-item .edit-btn {
+            background: #FFE0B2;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .rest-item {
+            background: #FFF3E0;
+            border-right-color: #FF9800;
+        }
+
+        .social-item {
+            background: #FCE4EC;
+            border-right-color: #9C27B0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        /* الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #FFF3E0, #FCE4EC);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #E91E63;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: #E1BEE7;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #F8BBD0, #E1BEE7);
+            transition: width 0.5s;
+        }
+
+        /* رسالة عائمة */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* إعدادات الوقت */
+        .time-settings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #E1BEE7;
+        }
+
+        .time-settings label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .time-settings input {
+            padding: 8px;
+            border: 1px solid #E1BEE7;
+            border-radius: 12px;
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- الرسائل التحفيزية -->
+    <div class="motivation">
+        <div class="motivation-text" id="motivationText">✨ مرحباً مريم، أنتِ قادرة على تحقيق حلم الطب ✨</div>
+    </div>
+
+    <!-- قسم الإحصائيات -->
+    <div class="card">
+        <h2><i class="fas fa-chart-line"></i> رحلتك التعليمية</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-calendar-day"></i>
+                <div class="stat-number" id="yesterdayTasks">0</div>
+                <div>مهام أمس</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-plus-circle"></i>
+                <div class="stat-number" id="newTasks">0</div>
+                <div>مهام جديدة اليوم</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-number" id="completedToday">0</div>
+                <div>مكتملة اليوم</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="stat-number" id="studyHours">0</div>
+                <div>ساعات دراسة اليوم</div>
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="weeklyProgress"></div>
+        </div>
+        <div style="text-align: center; margin-top: 10px;">تقدمك الأسبوعي: <span id="progressPercent">0%</span></div>
+    </div>
+
+    <!-- إعدادات الوقت -->
+    <div class="card">
+        <h2><i class="fas fa-clock"></i> إعدادات اليوم</h2>
+        <div class="time-settings">
+            <label><i class="fas fa-play-circle"></i> وقت البدء:</label>
+            <input type="time" id="startTime" value="09:00">
+            <label><i class="fas fa-stop-circle"></i> وقت الانتهاء:</label>
+            <input type="time" id="endTime" value="22:00">
+            <label><i class="fas fa-moon"></i> وقت النوم:</label>
+            <input type="time" id="sleepTime" value="23:00">
+        </div>
+        <div class="time-settings">
+            <label><i class="fas fa-book"></i> ساعات المذاكرة اليومية:</label>
+            <input type="number" id="studyHoursInput" value="6" min="1" max="12" step="0.5">
+            <label><i class="fas fa-mug-hot"></i> دقائق الراحة (كل ساعة):</label>
+            <input type="number" id="restMinutesInput" value="10" min="5" max="30">
+            <label><i class="fas fa-mobile-alt"></i> وقت السوشيال ميديا (دقائق):</label>
+            <input type="number" id="socialMinutesInput" value="45" min="0" max="120">
+        </div>
+        <div style="margin-top: 15px;">
+            <button class="btn btn-primary" id="saveSettingsBtn"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+        </div>
+    </div>
+
+    <!-- إضافة مهمة جديدة -->
+    <div class="card">
+        <h2><i class="fas fa-plus-circle"></i> أضفي مهمة جديدة</h2>
+        <div class="task-inputs">
+            <input type="text" id="taskName" class="task-input" placeholder="اسم المهمة (مثال: مراجعة فيزياء)">
+            <input type="number" id="taskDuration" class="task-input" placeholder="الوقت (دقائق)" value="60" min="15">
+            <select id="taskPriority" class="task-input">
+                <option value="low">منخفضة</option>
+                <option value="medium">متوسطة</option>
+                <option value="high">مرتفعة</option>
+            </select>
+            <input type="date" id="taskDueDate" class="task-input">
+        </div>
+        <button class="btn btn-primary" id="addTaskBtn"><i class="fas fa-save"></i> ➕ أضف المهمة</button>
+    </div>
+
+    <!-- مهام اليوم -->
+    <div class="card">
+        <h2><i class="fas fa-tasks"></i> مهام اليوم</h2>
+        <div id="todayTasks"></div>
+    </div>
+
+    <!-- المهام القادمة -->
+    <div class="card">
+        <h2><i class="fas fa-calendar-day"></i> المهام القادمة</h2>
+        <div id="futureTasks"></div>
+    </div>
+
+    <!-- المهام المكتملة -->
+    <div class="card">
+        <h2><i class="fas fa-check-double"></i> المهام المكتملة</h2>
+        <div id="completedTasks"></div>
+        <div style="margin-top: 15px; text-align: left;">
+            <button class="btn btn-danger" id="clearCompletedBtn"><i class="fas fa-trash-alt"></i> حذف كل المهام المكتملة</button>
+        </div>
+    </div>
+
+    <!-- زر الجدول الذكي -->
+    <div style="text-align: center; margin: 20px 0;">
+        <button class="btn" id="generateScheduleBtn"><i class="fas fa-calendar-alt"></i> 📅 اقترحي لي جدول اليوم</button>
+    </div>
+
+    <!-- عرض الجدول الزمني -->
+    <div class="timeline" id="timeline">
+        <h2 style="color: #E91E63; margin-bottom: 20px; text-align: center;"><i class="fas fa-clock"></i> جدول مريم اليومي الذكي</h2>
+        <div id="scheduleList"></div>
+        <div style="text-align: left; margin-top: 20px;">
+            <button class="btn btn-warning" id="editScheduleBtn"><i class="fas fa-edit"></i> تعديل الجدول (احفظ التغييرات)</button>
+            <button class="btn btn-primary" id="resetScheduleBtn" style="margin-right: 10px;"><i class="fas fa-redo-alt"></i> إعادة إنشاء الجدول تلقائياً</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toastMessage">✅ تم</div>
+
+<script>
+    // ========== 1. تحميل الإعدادات المحفوظة ==========
+    function loadSettings() {
+        const settings = JSON.parse(localStorage.getItem('mariam_settings')) || {};
+        document.getElementById('startTime').value = settings.startTime || '09:00';
+        document.getElementById('endTime').value = settings.endTime || '22:00';
+        document.getElementById('sleepTime').value = settings.sleepTime || '23:00';
+        document.getElementById('studyHoursInput').value = settings.studyHours || 6;
+        document.getElementById('restMinutesInput').value = settings.restMinutes || 10;
+        document.getElementById('socialMinutesInput').value = settings.socialMinutes || 45;
+    }
+
+    function saveSettings() {
+        const settings = {
+            startTime: document.getElementById('startTime').value,
+            endTime: document.getElementById('endTime').value,
+            sleepTime: document.getElementById('sleepTime').value,
+            studyHours: parseFloat(document.getElementById('studyHoursInput').value),
+            restMinutes: parseInt(document.getElementById('restMinutesInput').value),
+            socialMinutes: parseInt(document.getElementById('socialMinutesInput').value)
+        };
+        localStorage.setItem('mariam_settings', JSON.stringify(settings));
+        showToast("✅ تم حفظ الإعدادات", "success");
+    }
+
+    // ========== 2. إدارة المهام (مع حفظ تلقائي) ==========
+    let tasks = JSON.parse(localStorage.getItem('mariam_tasks')) || [];
+
+    function saveTasks() {
+        localStorage.setItem('mariam_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+        const name = document.getElementById('taskName').value.trim();
+        const duration = parseInt(document.getElementById('taskDuration').value);
+        const priority = document.getElementById('taskPriority').value;
+        let dueDate = document.getElementById('taskDueDate').value;
+        if (!dueDate) dueDate = new Date().toISOString().split('T')[0];
+
+        if (!name) {
+            showToast("يرجى إدخال اسم المهمة", "error");
+            return;
+        }
+        if (isNaN(duration) || duration < 15) {
+            showToast("الوقت يجب أن يكون 15 دقيقة على الأقل", "error");
+            return;
+        }
+
+        const newTask = {
+            id: Date.now(),
+            name,
+            duration,
+            priority,
+            dueDate,
+            completed: false,
+            completedDate: null
+        };
+        tasks.push(newTask);
+        saveTasks();
+        renderAllTasks();
+        updateStats();
+        clearTaskForm();
+        showToast("✅ تم إضافة المهمة بنجاح", "success");
+    }
+
+    function clearTaskForm() {
+        document.getElementById('taskName').value = '';
+        document.getElementById('taskDuration').value = '60';
+        document.getElementById('taskPriority').value = 'low';
+        document.getElementById('taskDueDate').value = '';
+    }
+
+    function toggleTask(id) {
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+            task.completed = !task.completed;
+            if (task.completed) {
+                task.completedDate = new Date().toISOString();
+                showToast("🎉 مبروك! أنجزتِ المهمة", "success");
+            } else {
+                task.completedDate = null;
+                showToast("تم إلغاء إتمام المهمة", "info");
+            }
+            saveTasks();
+            renderAllTasks();
+            updateStats();
+        }
+    }
+
+    function deleteTask(id) {
+        tasks = tasks.filter(t => t.id !== id);
+        saveTasks();
+        renderAllTasks();
+        updateStats();
+        showToast("🗑️ تم حذف المهمة", "info");
+    }
+
+    function clearCompletedTasks() {
+        tasks = tasks.filter(t => !t.completed);
+        saveTasks();
+        renderAllTasks();
+        updateStats();
+        showToast("✨ تم حذف كل المهام المكتملة", "success");
+    }
+
+    function renderAllTasks() {
+        const todayDiv = document.getElementById('todayTasks');
+        const futureDiv = document.getElementById('futureTasks');
+        const completedDiv = document.getElementById('completedTasks');
+        todayDiv.innerHTML = '';
+        futureDiv.innerHTML = '';
+        completedDiv.innerHTML = '';
+
+        const today = new Date().toISOString().split('T')[0];
+        let hasToday = false, hasFuture = false, hasCompleted = false;
+
+        tasks.forEach(task => {
+            const taskDiv = document.createElement('div');
+            taskDiv.className = `task priority-${task.priority} ${task.completed ? 'completed' : ''}`;
+            taskDiv.innerHTML = `
+                <div class="task-info">
+                    ${!task.completed ? `<input type="checkbox" onchange="toggleTask(${task.id})" style="transform:scale(1.2); margin-left:10px;">` : '<i class="fas fa-check-circle" style="color:#4CAF50; margin-left:10px;"></i>'}
+                    <strong>${task.name}</strong> (${task.duration} دقيقة)
+                    <span style="color:#888; font-size:0.8rem;">📅 ${task.dueDate}</span>
+                </div>
+                <button class="delete-btn" onclick="deleteTask(${task.id})"><i class="fas fa-trash"></i></button>
+            `;
+
+            if (task.completed) {
+                completedDiv.appendChild(taskDiv);
+                hasCompleted = true;
+            } else if (task.dueDate === today) {
+                todayDiv.appendChild(taskDiv);
+                hasToday = true;
+            } else {
+                futureDiv.appendChild(taskDiv);
+                hasFuture = true;
+            }
+        });
+
+        if (!hasToday) todayDiv.innerHTML = '<div class="empty-state">✨ لا توجد مهام لليوم، استريحي أو أضيفي مهام جديدة ✨</div>';
+        if (!hasFuture) futureDiv.innerHTML = '<div class="empty-state">📅 لا توجد مهام قادمة</div>';
+        if (!hasCompleted) completedDiv.innerHTML = '<div class="empty-state">🏆 المهام المكتملة ستظهر هنا</div>';
+    }
+
+    // ========== 3. الإحصائيات والتقدم ==========
+    function updateStats() {
+        const today = new Date().toISOString().split('T')[0];
+        const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+
+        let yesterdayTasks = 0;
+        let newTodayTasks = 0;
+        let completedToday = 0;
+        let totalStudyMinutes = 0;
+
+        tasks.forEach(task => {
+            if (task.dueDate === yesterday && !task.completed) yesterdayTasks++;
+            if (task.dueDate === today && !task.completed) newTodayTasks++;
+            if (task.completed && task.completedDate && task.completedDate.startsWith(today)) {
+                completedToday++;
+                totalStudyMinutes += task.duration;
+            }
+        });
+
+        document.getElementById('yesterdayTasks').innerText = yesterdayTasks;
+        document.getElementById('newTasks').innerText = newTodayTasks;
+        document.getElementById('completedToday').innerText = completedToday;
+        document.getElementById('studyHours').innerText = (totalStudyMinutes / 60).toFixed(1);
+
+        const startOfWeek = new Date();
+        startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+        startOfWeek.setHours(0,0,0,0);
+        let weeklyCompleted = tasks.filter(t => t.completed && t.completedDate && new Date(t.completedDate) >= startOfWeek).length;
+        let percent = Math.min(100, (weeklyCompleted / 10) * 100);
+        document.getElementById('progressPercent').innerText = Math.floor(percent) + '%';
+        document.getElementById('weeklyProgress').style.width = percent + '%';
+    }
+
+    // ========== 4. الجدول الزمني الذكي مع التعديل ==========
+    let currentSchedule = []; // لتخزين الجدول الحالي
+
+    function generateSchedule() {
+        const settings = JSON.parse(localStorage.getItem('mariam_settings')) || {
+            startTime: '09:00', endTime: '22:00', studyHours: 6, restMinutes: 10, socialMinutes: 45
+        };
+        const startTime = settings.startTime;
+        const endTime = settings.endTime;
+        let totalAvailableMinutes = (new Date(`2000-01-01T${endTime}`) - new Date(`2000-01-01T${startTime}`)) / 60000;
+        let studyMinutesGoal = settings.studyHours * 60;
+        
+        // جلب المهام الغير مكتملة والمستحقة اليوم أو المستقبل (نرتبها حسب الأولوية والتاريخ)
+        const today = new Date().toISOString().split('T')[0];
+        let pendingTasks = tasks.filter(t => !t.completed && t.dueDate >= today).sort((a,b) => {
+            const order = { high: 3, medium: 2, low: 1 };
+            if (order[a.priority] !== order[b.priority]) return order[b.priority] - order[a.priority];
+            return new Date(a.dueDate) - new Date(b.dueDate);
+        });
+        
+        let schedule = [];
+        let currentTime = new Date(`2000-01-01T${startTime}`);
+        let totalStudyUsed = 0;
+        
+        for (let task of pendingTasks) {
+            if (totalStudyUsed + task.duration > studyMinutesGoal) break;
+            let endTimeTask = new Date(currentTime.getTime() + task.duration * 60000);
+            schedule.push({
+                type: 'task',
+                name: task.name,
+                duration: task.duration,
+                start: currentTime.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}),
+                end: endTimeTask.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}),
+                taskId: task.id
+            });
+            currentTime = endTimeTask;
+            totalStudyUsed += task.duration;
+            
+            // إضافة راحة كل 50 دقيقة
+            if (totalStudyUsed % 50 < task.duration) {
+                let restEnd = new Date(currentTime.getTime() + settings.restMinutes * 60000);
+                schedule.push({
+                    type: 'rest',
+                    name: '☕ راحة قصيرة',
+                    duration: settings.restMinutes,
+                    start: currentTime.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}),
+                    end: restEnd.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'})
+                });
+                currentTime = restEnd;
+            }
+        }
+        
+        // إضافة وقت السوشيال ميديا
+        let socialEnd = new Date(currentTime.getTime() + settings.socialMinutes * 60000);
+        schedule.push({
+            type: 'social',
+            name: '📱 وقت السوشيال ميديا للاسترخاء',
+            duration: settings.socialMinutes,
+            start: currentTime.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}),
+            end: socialEnd.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'})
+        });
+        
+        currentSchedule = schedule;
+        displaySchedule();
+        showToast("📅 تم إنشاء الجدول الذكي", "success");
+    }
+    
+    function displaySchedule() {
+        const scheduleDiv = document.getElementById('scheduleList');
+        const timelineDiv = document.getElementById('timeline');
+        scheduleDiv.innerHTML = '';
+        if (currentSchedule.length === 0) {
+            scheduleDiv.innerHTML = '<div class="empty-state">🌟 لا توجد مهام كافية لإنشاء جدول. أضيفي مهام جديدة.</div>';
+            timelineDiv.style.display = 'block';
+            return;
+        }
+        currentSchedule.forEach((item, index) => {
+            let itemClass = '';
+            if (item.type === 'rest') itemClass = 'rest-item';
+            if (item.type === 'social') itemClass = 'social-item';
+            scheduleDiv.innerHTML += `
+                <div class="timeline-item ${itemClass}" data-index="${index}">
+                    <div class="time">🕒 ${item.start} - ${item.end}</div>
+                    <div class="activity">${item.name}</div>
+                    <div>
+                        <button class="edit-btn" onclick="editScheduleItem(${index})"><i class="fas fa-pen"></i> تعديل</button>
+                        <button class="delete-btn" style="background:#FFCDD2; width:auto; padding:5px 12px;" onclick="deleteScheduleItem(${index})"><i class="fas fa-trash"></i> حذف</button>
+                    </div>
+                </div>
+            `;
+        });
+        timelineDiv.style.display = 'block';
+    }
+    
+    function editScheduleItem(index) {
+        const item = currentSchedule[index];
+        const newName = prompt("تعديل النشاط:", item.name);
+        if (newName !== null && newName.trim() !== "") {
+            currentSchedule[index].name = newName;
+            displaySchedule();
+            showToast("تم تعديل النشاط", "success");
+        }
+    }
+    
+    function deleteScheduleItem(index) {
+        if (confirm("هل تريد حذف هذا النشاط من الجدول؟")) {
+            currentSchedule.splice(index, 1);
+            displaySchedule();
+            showToast("تم حذف النشاط", "info");
+        }
+    }
+    
+    function resetSchedule() {
+        generateSchedule();
+    }
+
+    // ========== 5. رسائل تحفيزية متغيرة ==========
+    const motivationalMessages = [
+        "🩺 حلم الطب مش بعيد.. كل ساعة مذاكرة تقربك من البالطو الأبيض.",
+        "⭐عايزك نعرفي ان تعبك ده مش هيروح علي فاضي وانافخور بيكي",
+        "📚 مكنتش ماده تعمل في مريومه كده.. أنتِ قادرة.",
+        "✨صدقيني انتي اروع حد واجمل حد انا اعرفه عشان كده بقولك انك تستاهلي كل خير",
+        " مش عارف انا بكتب ايه بس بملا وخلاص.",
+        "🧠 تركيزك اليوم هو استثمار في عقلك الجديد.",
+        "🕰️ الوقت يمضي.. استغليه بذكاء، فهو سلاحك لدخول الكلية.",
+        "🌙 ليلة المذاكرة الصعبة تصبح قصة نجاح جميلة غداً.",
+        "🎯 كل مهمة تنجزينها اليوم تقربك من هدفك الكبير.",
+        "🌟 أنتِ قادرة على تحقيق المستحيل باجتهادك."
+    ];
+    let msgIndex = 0;
+    const motDiv = document.getElementById('motivationText');
+    function rotateMessages() {
+        motDiv.style.opacity = '0';
+        setTimeout(() => {
+            motDiv.textContent = motivationalMessages[msgIndex % motivationalMessages.length];
+            motDiv.style.opacity = '1';
+            msgIndex++;
+        }, 300);
+    }
+    setInterval(rotateMessages, 10000);
+    rotateMessages();
+
+    // ========== 6. رسائل منبثقة ==========
+    function showToast(msg, type = "success") {
+        const toast = document.getElementById('toastMessage');
+        toast.textContent = msg;
+        toast.style.backgroundColor = type === "error" ? "#F44336" : "#4CAF50";
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ========== 7. ربط الأحداث ==========
+    document.getElementById('addTaskBtn').addEventListener('click', addTask);
+    document.getElementById('generateScheduleBtn').addEventListener('click', generateSchedule);
+    document.getElementById('editScheduleBtn').addEventListener('click', () => { if(currentSchedule.length) displaySchedule(); else showToast("لا يوجد جدول لتعديله", "error"); });
+    document.getElementById('resetScheduleBtn').addEventListener('click', resetSchedule);
+    document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+    document.getElementById('clearCompletedBtn').addEventListener('click', clearCompletedTasks);
+    
+    // تحميل البيانات والإعدادات عند بدء الصفحة
+    loadSettings();
+    renderAllTasks();
+    updateStats();
+</script>
+</body>
+</html>
